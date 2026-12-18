@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fantasy Primera División Chile 2026 — Nube & Mercado P2P</title>
+  <style>
+    :root {
+      --bg: #0b1017;
+      --panel: #131b26;
+      --panel-2: #192433;
+      --border: #263549;
+      --text: #eef4fb;
+      --muted: #93a6be;
+      --accent: #16a34a;
+      --accent-hover: #22c55e;
+      --blue: #2563eb;
+      --warn: #eab308;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .badge.offline {
+      background: rgba(234, 179, 8, 0.16);
+      color: #facc15;
+      border-color: rgba(234, 179, 8, 0.35);
+    }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    select, input, button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+
+    button:hover {
+      border-color: #486387;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    button.primary:hover {
+      background: var(--accent-hover);
+    }
+
+    button.blue {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    button.danger {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .stat-card .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stat-card .value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 1.05rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+
+    .pos-ARQ { color: #fbbf24; }
+    .pos-DEF { color: #60a5fa; }
+    .pos-MED { color: #34d399; }
+    .pos-DEL { color: #f87171; }
+
+    .matches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+    }
+
+    .match-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .match-card input {
+      width: 48px;
+      text-align: center;
+      padding: 5px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: #172554;
+      color: #eff6ff;
+      border: 1px solid #3b82f6;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: 0.2s ease;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .help {
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>
+          🇨🇱 Fantasy Primera División 2026
+          <span id="cloudBadge" class="badge offline">Conectando...</span>
+        </h1>
+        <p class="help">16 equipos · 30 fechas · Plantilla inicial al azar · Mercado directo entre mánagers (P2P)</p>
+      </div>
+
+      <div class="top-controls">
+        <label for="managerSelect" class="help" style="margin:0;">Mánager activo:</label>
+        <select id="managerSelect"></select>
+
+        <button id="prevRoundBtn">◀ Fecha ant.</button>
+        <strong id="roundLabel">Fecha 1 / 30</strong>
+        <button id="nextRoundBtn" class="primary">Siguiente fecha ▶</button>
+        <button id="resetLeagueBtn" class="danger">Reiniciar liga (azar)</button>
+      </div>
+    </header>
+
+    <div class="summary-grid" id="summaryGrid"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="mercado">🛒 Mercado (Libre y P2P)</button>
+      <button class="tab-btn" data-tab="plantilla">👕 Mi Plantilla</button>
+      <button class="tab-btn" data-tab="marcadores">⚽ Marcadores</button>
+      <button class="tab-btn" data-tab="estadisticas">📊 Estadísticas e Historial</button>
+      <button class="tab-btn" data-tab="tabla">🏆 Tabla de Mánagers</button>
+    </div>
+
+    <div id="tabContent"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- SDK de Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // =========================================================================
+    // 1. CONFIGURACIÓN DE SUPABASE
+    // =========================================================================
+    const SUPABASE_URL = 'https://ztejvpkzmsnmctqbfqbd.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_MYkaJFq_qmb8xmmQmtq4Rw_JYJelGF1';
+    const LIGA_ID = 'liga-principal';
+    const LOCAL_BACKUP_KEY = 'fantasy_chile_2026_estado_v1';
+
+    const supabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY);
+
+    const supabaseClient = supabaseConfigured
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+      : null;
+
+    // =========================================================================
+    // 2. DATOS BASE: 16 EQUIPOS PRIMERA DIVISIÓN CHILE + JUGADORES + MÁNAGERS
+    // =========================================================================
+    const EQUIPOS_CHILE = [
+      'Colo-Colo', 'Universidad de Chile', 'Universidad Católica', 'Coquimbo Unido',
+      'Palestino', 'Everton', 'Huachipato', 'Deportes Iquique',
+      'Ñublense', 'O’Higgins', 'Audax Italiano', 'Unión Española',
+      'Cobresal', 'Deportes La Serena', 'Deportes Limache', 'Universidad de Concepción'
+    ];
+
+    const JUGADORES_BASE = [
+      { id: 'j1', nombre: 'Brayan Cortés', equipo: 'Colo-Colo', pos: 'ARQ', precio: 5500000 },
+      { id: 'j2', nombre: 'Arturo Vidal', equipo: 'Colo-Colo', pos: 'MED', precio: 9500000 },
+      { id: 'j3', nombre: 'Javier Correa', equipo: 'Colo-Colo', pos: 'DEL', precio: 8800000 },
+      { id: 'j4', nombre: 'Lucas Cepeda', equipo: 'Colo-Colo', pos: 'DEL', precio: 7600000 },
+      { id: 'j5', nombre: 'Gabriel Castellón', equipo: 'Universidad de Chile', pos: 'ARQ', precio: 5800000 },
+      { id: 'j6', nombre: 'Charles Aránguiz', equipo: 'Universidad de Chile', pos: 'MED', precio: 9200000 },
+      { id: 'j7', nombre: 'Marcelo Díaz', equipo: 'Universidad de Chile', pos: 'MED', precio: 6400000 },
+      { id: 'j8', nombre: 'Leandro Fernández', equipo: 'Universidad de Chile', pos: 'DEL', precio: 8400000 },
+      { id: 'j9', nombre: 'Fernando Zampedri', equipo: 'Universidad Católica', pos: 'DEL', precio: 9800000 },
+      { id: 'j10', nombre: 'Eugenio Mena', equipo: 'Universidad Católica', pos: 'DEF', precio: 5900000 },
+      { id: 'j11', nombre: 'Clemente Montes', equipo: 'Universidad Católica', pos: 'DEL', precio: 6700000 },
+      { id: 'j12', nombre: 'Diego Sánchez', equipo: 'Coquimbo Unido', pos: 'ARQ', precio: 4800000 },
+      { id: 'j13', nombre: 'Dylan Escobar', equipo: 'Coquimbo Unido', pos: 'DEF', precio: 5100000 },
+      { id: 'j14', nombre: 'Misael Dávila', equipo: 'Palestino', pos: 'MED', precio: 6200000 },
+      { id: 'j15', nombre: 'Bryan Carrasco', equipo: 'Palestino', pos: 'DEL', precio: 6500000 },
+      { id: 'j16', nombre: 'Matías Campos López', equipo: 'Everton', pos: 'DEL', precio: 5700000 },
+      { id: 'j17', nombre: 'Cris Martínez', equipo: 'Huachipato', pos: 'DEL', precio: 6300000 },
+      { id: 'j18', nombre: 'Edson Puch', equipo: 'Deportes Iquique', pos: 'DEL', precio: 6800000 },
+      { id: 'j19', nombre: 'Steffan Pino', equipo: 'Deportes Iquique', pos: 'DEL', precio: 6100000 },
+      { id: 'j20', nombre: 'Lorenzo Reyes', equipo: 'Ñublense', pos: 'MED', precio: 5600000 },
+      { id: 'j21', nombre: 'Patricio Rubio', equipo: 'Ñublense', pos: 'DEL', precio: 5400000 },
+      { id: 'j22', nombre: 'Bryan Rabello', equipo: 'O’Higgins', pos: 'MED', precio: 5500000 },
+      { id: 'j23', nombre: 'Ignacio Jeraldino', equipo: 'Audax Italiano', pos: 'DEL', precio: 5800000 },
+      { id: 'j24', nombre: 'Ariel Uribe', equipo: 'Unión Española', pos: 'MED', precio: 6600000 },
+      { id: 'j25', nombre: 'Leandro Requena', equipo: 'Cobresal', pos: 'ARQ', precio: 4600000 },
+      { id: 'j26', nombre: 'Sebastián Gallegos', equipo: 'Deportes La Serena', pos: 'MED', precio: 4700000 },
+      { id: 'j27', nombre: 'Daniel Castro', equipo: 'Deportes Limache', pos: 'DEL', precio: 4500000 },
+      { id: 'j28', nombre: 'Sebastián Molina', equipo: 'Universidad de Concepción', pos: 'DEL', precio: 4400000 }
+    ];
+
+    const MANAGERS_BASE = [
+      { id: 'm1', nombre: 'Mánager 1 (Tú)', presupuesto: 35000000 },
+      { id: 'm2', nombre: 'Amigo 2', presupuesto: 35000000 },
+      { id: 'm3', nombre: 'Amigo 3', presupuesto: 35000000 },
+      { id: 'm4', nombre: 'Amigo 4', presupuesto: 35000000 }
+    ];
+
+    const TOTAL_FECHAS = 30;
+    const PRESUPUESTO_INICIAL = 35000000;
+    const BONO_POR_FECHA = 4000000;
+
+    // =========================================================================
+    // 3. ESTADO GLOBAL Y UTILIDADES
+    // =========================================================================
+    let estado = null;
+    let managerActivoId = 'm1';
+    let tabActiva = 'mercado';
+    let guardando = false;
+
+    function mostrarToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function formatoCLP(valor) {
+      return '$' + Math.round(Number(valor || 0)).toLocaleString('es-CL');
+    }
+
+    function barajar(array) {
+      const copia = [...array];
+      for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+      }
+      return copia;
+    }
+
+    function generarPartidosFecha(fechaNum) {
+      const partidos = [];
+      const rotados = barajar(EQUIPOS_CHILE);
+      for (let i = 0; i < rotados.length; i += 2) {
+        partidos.push({
+          id: `f${fechaNum}_p${i / 2 + 1}`,
+          local: rotados[i],
+          visita: rotados[i + 1],
+          golesLocal: 0,
+          golesVisita: 0
+        });
+      }
+      return partidos;
+    }
+
+    function crearEstadoInicialAleatorio() {
+      const managers = MANAGERS_BASE.map(m => ({
+        id: m.id,
+        nombre: m.nombre,
+        presupuesto: PRESUPUESTO_INICIAL
+      }));
+
+      const barajados = barajar(JUGADORES_BASE);
+      const jugadoresPorManager = 4;
+
+      const jugadores = barajados.map((j, idx) => {
+        const slotManager = Math.floor(idx / jugadoresPorManager);
+        const ownerId = slotManager < managers.length ? managers[slotManager].id : null;
+        return {
+          ...j,
+          ownerId,
+          historial: {}
+        };
+      });
+
+      const marcadoresPorFecha = {};
+      for (let f = 1; f <= TOTAL_FECHAS; f++) {
+        marcadoresPorFecha[f] = generarPartidosFecha(f);
+      }
+
+      return {
+        fechaActual: 1,
+        managers,
+        jugadores,
+        marcadoresPorFecha,
+        historialTransacciones: []
+      };
+    }
+
+    // Cálculo de puntos por fecha (sin atajadas de arquero)
+    function calcularPuntosJugadorFecha(jugador, fechaNum) {
+      const st = jugador.historial?.[fechaNum];
+      if (!st) return 0;
+
+      let pts = 2;
+      if (jugador.pos === 'DEL' || jugador.pos === 'MED') {
+        pts += (st.goles || 0) * 5;
+        pts += (st.asistencias || 0) * 3;
+      } else if (jugador.pos === 'DEF') {
+        pts += (st.goles || 0) * 6;
+        pts += (st.asistencias || 0) * 3;
+        if ((st.golesRecibidos || 0) === 0) pts += 4;
+        pts -= Math.floor((st.golesRecibidos || 0) / 2);
+      } else if (jugador.pos === 'ARQ') {
+        pts += (st.goles || 0) * 7;
+        pts += (st.asistencias || 0) * 3;
+        if ((st.golesRecibidos || 0) === 0) pts += 4;
+        pts -= Math.floor((st.golesRecibidos || 0) / 2);
+      }
+
+      pts -= (st.amarillas || 0) * 1;
+      pts -= (st.rojas || 0) * 3;
+      return pts;
+    }
+
+    function calcularPuntosTotalesJugador(jugador) {
+      let total = 0;
+      for (let f = 1; f <= TOTAL_FECHAS; f++) {
+        total += calcularPuntosJugadorFecha(jugador, f);
+      }
+      return total;
+    }
+
+    function calcularPuntosManager(managerId) {
+      return estado.jugadores
+        .filter(j => j.ownerId === managerId)
+        .reduce((acc, j) => acc + calcularPuntosTotalesJugador(j), 0);
+    }
+
+    // =========================================================================
+    // 4. SINCRONIZACIÓN CON SUPABASE + RESPALDO LOCAL
+    // =========================================================================
+    async function cargarEstadoDesdeNube() {
+      const localRaw = localStorage.getItem(LOCAL_BACKUP_KEY);
+
+      if (!supabaseConfigured) {
+        document.getElementById('cloudBadge').textContent = 'Modo Local';
+        document.getElementById('cloudBadge').className = 'badge offline';
+        try {
+          const parsed = JSON.parse(localRaw);
+          if (parsed && Array.isArray(parsed.jugadores)) return parsed;
+        } catch (_) {}
+        const inicial = crearEstadoInicialAleatorio();
+        localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(inicial));
+        return inicial;
+      }
+
+      const { data, error } = await supabaseClient
+        .from('ligas_fantasy')
+        .select('estado')
+        .eq('id', LIGA_ID)
+        .maybeSingle();
+
+      if (error) {
+        console.error('Error leyendo Supabase:', error);
+        mostrarToast('Error conectando a Supabase. Usando respaldo local.');
+        document.getElementById('cloudBadge').textContent = 'Respaldo Local';
+        document.getElementById('cloudBadge').className = 'badge offline';
+        try {
+          const parsed = JSON.parse(localRaw);
+          if (parsed && Array.isArray(parsed.jugadores)) return parsed;
+        } catch (_) {}
+        return crearEstadoInicialAleatorio();
+      }
+
+      document.getElementById('cloudBadge').textContent = 'Supabase Conectado';
+      document.getElementById('cloudBadge').className = 'badge';
+
+      if (data && data.estado && Array.isArray(data.estado.jugadores)) {
+        localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(data.estado));
+        return data.estado;
+      }
+
+      const inicial = crearEstadoInicialAleatorio();
+      await guardarEstado(inicial, false);
+      return inicial;
+    }
+
+    async function guardarEstado(nuevoEstado = estado, notificar = true) {
+      estado = nuevoEstado;
+      localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(estado));
+
+      if (!supabaseConfigured) {
+        renderTodo();
+        if (notificar) mostrarToast('Guardado local');
+        return;
+      }
+
+      guardando = true;
+      const { error } = await supabaseClient
+        .from('ligas_fantasy')
+        .upsert({
+          id: LIGA_ID,
+          estado: estado,
+          actualizado_en: new Date().toISOString()
+        });
+      guardando = false;
+
+      if (error) {
+        console.error('Error guardando en Supabase:', error);
+        mostrarToast('No se pudo guardar en Supabase');
+        return;
+      }
+
+      renderTodo();
+      if (notificar) mostrarToast('Sincronizado en la nube');
+    }
+
+    function suscribirTiempoReal() {
+      if (!supabaseConfigured) return;
+
+      supabaseClient
+        .channel('liga-fantasy-realtime')
+        .on(
+          'postgres_changes',
+          {
+            event: '*',
+            schema: 'public',
+            table: 'ligas_fantasy',
+            filter: `id=eq.${LIGA_ID}`
+          },
+          (payload) => {
+            if (guardando) return;
+            if (payload.new && payload.new.estado && Array.isArray(payload.new.estado.jugadores)) {
+              estado = payload.new.estado;
+              localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(estado));
+              renderTodo();
+              mostrarToast('Liga actualizada en tiempo real');
+            }
+          }
+        )
+        .subscribe();
+    }
+
+    // =========================================================================
+    // 5. ACCIONES DEL JUEGO: MERCADO P2P, FECHAS, MARCADORES Y ESTADÍSTICAS
+    // =========================================================================
+    async function comprarJugador(jugadorId, precioAcordado = null) {
+      const jugador = estado.jugadores.find(j => j.id === jugadorId);
+      const comprador = estado.managers.find(m => m.id === managerActivoId);
+      if (!jugador || !comprador) return;
+
+      if (jugador.ownerId === comprador.id) {
+        mostrarToast('Este jugador ya está en tu plantilla');
+        return;
+      }
+
+      const monto = Number(precioAcordado ?? jugador.precio);
+      if (!Number.isFinite(monto) || monto <= 0) {
+        mostrarToast('Precio inválido');
+        return;
+      }
+
+      if (comprador.presupuesto < monto) {
+        mostrarToast('Presupuesto insuficiente para este fichaje');
+        return;
+      }
+
+      const vendedor = jugador.ownerId
+        ? estado.managers.find(m => m.id === jugador.ownerId)
+        : null;
+
+      comprador.presupuesto -= monto;
+      if (vendedor) {
+        vendedor.presupuesto += monto;
+      }
+      jugador.ownerId = comprador.id;
+
+      estado.historialTransacciones.unshift({
+        fecha: estado.fechaActual,
+        jugador: jugador.nombre,
+        de: vendedor ? vendedor.nombre : 'Mercado Libre',
+        para: comprador.nombre,
+        monto
+      });
+
+      await guardarEstado(
+        estado,
+        vendedor
+          ? `Compraste a ${jugador.nombre} a ${vendedor.nombre} por ${formatoCLP(monto)}`
+          : `Fichaste a ${jugador.nombre} por ${formatoCLP(monto)}`
+      );
+    }
+
+    async function liberarJugadorAlMercado(jugadorId) {
+      const jugador = estado.jugadores.find(j => j.id === jugadorId);
+      const dueno = estado.managers.find(m => m.id === jugador?.ownerId);
+      if (!jugador || !dueno || dueno.id !== managerActivoId) return;
+
+      const reembolso = Math.round(jugador.precio * 0.85);
+      dueno.presupuesto += reembolso;
+      jugador.ownerId = null;
+
+      await guardarEstado(estado, `Liberaste a ${jugador.nombre} por ${formatoCLP(reembolso)}`);
+    }
+
+    async function cambiarFecha(delta) {
+      const nuevaFecha = estado.fechaActual + delta;
+      if (nuevaFecha < 1 || nuevaFecha > TOTAL_FECHAS) return;
+
+      if (delta > 0) {
+        estado.managers.forEach(m => {
+          m.presupuesto += BONO_POR_FECHA;
+        });
+      }
+
+      estado.fechaActual = nuevaFecha;
+      await guardarEstado(
+        estado,
+        delta > 0
+          ? `Fecha ${nuevaFecha} · +${formatoCLP(BONO_POR_FECHA)} bono por fecha a cada mánager`
+          : `Volviste a la Fecha ${nuevaFecha}`
+      );
+    }
+
+    async function actualizarMarcador(partidoId, campo, valor) {
+      const partidos = estado.marcadoresPorFecha[estado.fechaActual] || [];
+      const partido = partidos.find(p => p.id === partidoId);
+      if (!partido) return;
+      partido[campo] = Math.max(0, parseInt(valor || 0, 10));
+      await guardarEstado(estado, 'Marcador actualizado');
+    }
+
+    async function guardarEstadisticaJugador(jugadorId, campo, valor) {
+      const jugador = estado.jugadores.find(j => j.id === jugadorId);
+      if (!jugador) return;
+
+      const f = estado.fechaActual;
+      if (!jugador.historial[f]) {
+        jugador.historial[f] = {
+          goles: 0,
+          asistencias: 0,
+          golesRecibidos: 0,
+          amarillas: 0,
+          rojas: 0
+        };
+      }
+      jugador.historial[f][campo] = Math.max(0, parseInt(valor || 0, 10));
+      await guardarEstado(estado, `Stats de ${jugador.nombre} (Fecha ${f}) guardadas`);
+    }
+
+    // =========================================================================
+    // 6. RENDERIZADO DE LA INTERFAZ
+    // =========================================================================
+    function renderHeaderYResumen() {
+      const select = document.getElementById('managerSelect');
+      select.innerHTML = estado.managers
+        .map(m => `<option value="${m.id}" ${m.id === managerActivoId ? 'selected' : ''}>${m.nombre}</option>`)
+        .join('');
+
+      document.getElementById('roundLabel').textContent = `Fecha ${estado.fechaActual} / ${TOTAL_FECHAS}`;
+      document.getElementById('prevRoundBtn').disabled = estado.fechaActual <= 1;
+      document.getElementById('nextRoundBtn').disabled = estado.fechaActual >= TOTAL_FECHAS;
+
+      const manager = estado.managers.find(m => m.id === managerActivoId) || estado.managers[0];
+      const misJugadores = estado.jugadores.filter(j => j.ownerId === manager.id);
+      const libres = estado.jugadores.filter(j => !j.ownerId).length;
+      const puntosManager = calcularPuntosManager(manager.id);
+
+      document.getElementById('summaryGrid').innerHTML = `
+        <div class="stat-card">
+          <div class="label">Presupuesto (${manager.nombre})</div>
+          <div class="value">${formatoCLP(manager.presupuesto)}</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Jugadores en plantilla</div>
+          <div class="value">${misJugadores.length}</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Puntos totales mánager</div>
+          <div class="value">${puntosManager} pts</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Jugadores libres en mercado</div>
+          <div class="value">${libres} / ${estado.jugadores.length}</div>
+        </div>
+      `;
+    }
+
+    function renderMercado() {
+      const filtroTexto = (document.getElementById('buscarJugadorInput')?.value || '').toLowerCase();
+      const filtroTipo = document.getElementById('filtroMercadoSelect')?.value || 'todos';
+
+      const lista = estado.jugadores.filter(j => {
+        const coincideTexto =
+          j.nombre.toLowerCase().includes(filtroTexto) ||
+          j.equipo.toLowerCase().includes(filtroTexto) ||
+          j.pos.toLowerCase().includes(filtroTexto);
+
+        if (!coincideTexto) return false;
+        if (filtroTipo === 'libres') return !j.ownerId;
+        if (filtroTipo === 'amigos') return j.ownerId && j.ownerId !== managerActivoId;
+        return j.ownerId !== managerActivoId;
+      });
+
+      const filas = lista.map(j => {
+        const dueno = j.ownerId ? estado.managers.find(m => m.id === j.ownerId) : null;
+        const esAmigo = Boolean(dueno && dueno.id !== managerActivoId);
+
+        return `
+          <tr>
+            <td><strong>${j.nombre}</strong></td>
+            <td>${j.equipo}</td>
+            <td><span class="pill pos-${j.pos}">${j.pos}</span></td>
+            <td>${dueno ? `<span class="pill">${dueno.nombre} (P2P)</span>` : `<span class="pill">Libre</span>`}</td>
+            <td>${formatoCLP(j.precio)}</td>
+            <td>${calcularPuntosTotalesJugador(j)} pts</td>
+            <td>
+              ${
+                esAmigo
+                  ? `<input type="number" id="precioP2P_${j.id}" value="${j.precio}" min="100000" step="100000" style="width:115px; margin-right:6px;" />
+                     <button class="blue" onclick="comprarJugador('${j.id}', document.getElementById('precioP2P_${j.id}').value)">Comprar a amigo</button>`
+                  : `<button class="primary" onclick="comprarJugador('${j.id}')">Fichar</button>`
+              }
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const historialHtml = estado.historialTransacciones.slice(0, 8).map(t =>
+        `<li><strong>Fecha ${t.fecha}:</strong> ${t.para} compró a <strong>${t.jugador}</strong> (${t.de}) por <strong>${formatoCLP(t.monto)}</strong></li>`
+      ).join('');
+
+      return `
+        <div class="panel">
+          <div class="section-header">
+            <div>
+              <h2>Mercado: Jugadores Libres y Compra Directa entre Mánagers (P2P)</h2>
+              <p class="help">Si un jugador pertenece a otro mánager, puedes ajustar el precio acordado y comprárselo directamente.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input id="buscarJugadorInput" type="text" placeholder="Buscar jugador, club o puesto..." value="${filtroTexto}" oninput="renderTab()" />
+              <select id="filtroMercadoSelect" onchange="renderTab()">
+                <option value="todos" ${filtroTipo === 'todos' ? 'selected' : ''}>Libres y de amigos</option>
+                <option value="libres" ${filtroTipo === 'libres' ? 'selected' : ''}>Solo libres</option>
+                <option value="amigos" ${filtroTipo === 'amigos' ? 'selected' : ''}>Solo de amigos (P2P)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Jugador</th>
+                  <th>Club</th>
+                  <th>Pos.</th>
+                  <th>Dueño</th>
+                  <th>Valor base</th>
+                  <th>Puntos</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filas || '<tr><td colspan="7">No hay jugadores que coincidan con el filtro.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+
+          <div style="margin-top:16px;">
+            <h2>Últimos movimientos en la liga</h2>
+            <ul class="help" style="padding-left:18px; margin-top:6px;">
+              ${historialHtml || '<li>Aún no hay fichajes registrados.</li>'}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPlantilla() {
+      const mios = estado.jugadores.filter(j => j.ownerId === managerActivoId);
+      const filas = mios.map(j => `
+        <tr>
+          <td><strong>${j.nombre}</strong></td>
+          <td>${j.equipo}</td>
+          <td><span class="pill pos-${j.pos}">${j.pos}</span></td>
+          <td>${formatoCLP(j.precio)}</td>
+          <td>Fecha ${estado.fechaActual}: <strong>${calcularPuntosJugadorFecha(j, estado.fechaActual)} pts</strong></td>
+          <td><strong>${calcularPuntosTotalesJugador(j)} pts</strong></td>
+          <td>
+            <button class="danger" onclick="liberarJugadorAlMercado('${j.id}')">Liberar (${formatoCLP(Math.round(j.precio * 0.85))})</button>
+          </td>
+        </tr>
+      `).join('');
+
+      return `
+        <div class="panel">
+          <div class="section-header">
+            <div>
+              <h2>Mi Plantilla</h2>
+              <p class="help">Tus compañeros también pueden comprarte jugadores directamente desde el Mercado P2P.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Jugador</th>
+                  <th>Club</th>
+                  <th>Pos.</th>
+                  <th>Valor</th>
+                  <th>Fecha actual</th>
+                  <th>Total</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filas || '<tr><td colspan="7">No tienes jugadores en tu plantilla actualmente.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMarcadores() {
+      const partidos = estado.marcadoresPorFecha[estado.fechaActual] || [];
+      const cards = partidos.map(p => `
+        <div class="match-card">
+          <span style="flex:1; font-weight:600;">${p.local}</span>
+          <input type="number" min="0" value="${p.golesLocal}" onchange="actualizarMarcador('${p.id}', 'golesLocal', this.value)" />
+          <span>-</span>
+          <input type="number" min="0" value="${p.golesVisita}" onchange="actualizarMarcador('${p.id}', 'golesVisita', this.value)" />
+          <span style="flex:1; text-align:right; font-weight:600;">${p.visita}</span>
+        </div>
+      `).join('');
+
+      return `
+        <div class="panel">
+          <div class="section-header">
+            <h2>Marcadores — Fecha ${estado.fechaActual} de ${TOTAL_FECHAS}</h2>
+          </div>
+          <div class="matches-grid">${cards}</div>
+        </div>
+      `;
+    }
+
+    function renderEstadisticas() {
+      const f = estado.fechaActual;
+      const filas = estado.jugadores.map(j => {
+        const st = j.historial?.[f] || { goles: 0, asistencias: 0, golesRecibidos: 0, amarillas: 0, rojas: 0 };
+        const dueno = j.ownerId ? estado.managers.find(m => m.id === j.ownerId)?.nombre : 'Libre';
+        const ptsFecha = calcularPuntosJugadorFecha(j, f);
+        const ptsTotal = calcularPuntosTotalesJugador(j);
+
+        const historialResumen = Object.keys(j.historial || {})
+          .sort((a, b) => Number(a) - Number(b))
+          .map(fechaKey => `F${fechaKey}: ${calcularPuntosJugadorFecha(j, Number(fechaKey))}p`)
+          .join(' · ');
+
+        return `
+          <tr>
+            <td><strong>${j.nombre}</strong> <span class="pill pos-${j.pos}">${j.pos}</span></td>
+            <td>${dueno}</td>
+            <td><input type="number" min="0" value="${st.goles}" style="width:52px" onchange="guardarEstadisticaJugador('${j.id}', 'goles', this.value)" /></td>
+            <td><input type="number" min="0" value="${st.asistencias}" style="width:52px" onchange="guardarEstadisticaJugador('${j.id}', 'asistencias', this.value)" /></td>
+            <td><input type="number" min="0" value="${st.golesRecibidos}" style="width:52px" onchange="guardarEstadisticaJugador('${j.id}', 'golesRecibidos', this.value)" /></td>
+            <td><input type="number" min="0" value="${st.amarillas}" style="width:52px" onchange="guardarEstadisticaJugador('${j.id}', 'amarillas', this.value)" /></td>
+            <td><input type="number" min="0" value="${st.rojas}" style="width:52px" onchange="guardarEstadisticaJugador('${j.id}', 'rojas', this.value)" /></td>
+            <td><strong>${ptsFecha} pts</strong></td>
+            <td><strong>${ptsTotal} pts</strong></td>
+            <td class="help">${historialResumen || 'Sin historial aún'}</td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <div class="panel">
+          <div class="section-header">
+            <div>
+              <h2>Estadísticas e Historial por Jugador — Fecha ${f}</h2>
+              <p class="help">Sin atajadas de arquero. Los cambios se guardan en la nube para toda la liga.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Jugador</th>
+                  <th>Dueño</th>
+                  <th>GOL</th>
+                  <th>ASI</th>
+                  <th>GR</th>
+                  <th>TA</th>
+                  <th>TR</th>
+                  <th>Pts Fecha</th>
+                  <th>Pts Total</th>
+                  <th>Historial</th>
+                </tr>
+              </thead>
+              <tbody>${filas}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTablaManagers() {
+      const ordenados = [...estado.managers].sort((a, b) => calcularPuntosManager(b.id) - calcularPuntosManager(a.id));
+      const filas = ordenados.map((m, idx) => {
+        const cant = estado.jugadores.filter(j => j.ownerId === m.id).length;
+        return `
+          <tr>
+            <td><strong>#${idx + 1}</strong></td>
+            <td><strong>${m.nombre}</strong></td>
+            <td>${cant}</td>
+            <td>${formatoCLP(m.presupuesto)}</td>
+            <td><strong>${calcularPuntosManager(m.id)} pts</strong></td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <div class="panel">
+          <div class="section-header">
+            <h2>Tabla de Posiciones de Mánagers</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pos</th>
+                  <th>Mánager</th>
+                  <th>Jugadores</th>
+                  <th>Presupuesto</th>
+                  <th>Puntos</th>
+                </tr>
+              </thead>
+              <tbody>${filas}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTab() {
+      const cont = document.getElementById('tabContent');
+      if (tabActiva === 'mercado') cont.innerHTML = renderMercado();
+      else if (tabActiva === 'plantilla') cont.innerHTML = renderPlantilla();
+      else if (tabActiva === 'marcadores') cont.innerHTML = renderMarcadores();
+      else if (tabActiva === 'estadisticas') cont.innerHTML = renderEstadisticas();
+      else if (tabActiva === 'tabla') cont.innerHTML = renderTablaManagers();
+    }
+
+    function renderTodo() {
+      if (!estado) return;
+      renderHeaderYResumen();
+      renderTab();
+    }
+
+    // =========================================================================
+    // 7. EVENTOS E INICIALIZACIÓN
+    // =========================================================================
+    document.getElementById('managerSelect').addEventListener('change', (e) => {
+      managerActivoId = e.target.value;
+      renderTodo();
+    });
+
+    document.getElementById('prevRoundBtn').addEventListener('click', () => cambiarFecha(-1));
+    document.getElementById('nextRoundBtn').addEventListener('click', () => cambiarFecha(1));
+
+    document.getElementById('resetLeagueBtn').addEventListener('click', async () => {
+      const nuevo = crearEstadoInicialAleatorio();
+      await guardarEstado(nuevo, true);
+      mostrarToast('Liga reiniciada con plantillas aleatorias');
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        tabActiva = btn.dataset.tab;
+        renderTab();
+      });
+    });
+
+    (async function iniciar() {
+      estado = await cargarEstadoDesdeNube();
+      renderTodo();
+      suscribirTiempoReal();
+    })();
+  </script>
+</body>
+</html>

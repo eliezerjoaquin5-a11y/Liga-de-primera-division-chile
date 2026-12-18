@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fantasy Primera División Chile 2026 — Nube & Mercado P2P</title>
+  <title>Fantasy Liga de Primera Chile 2027 — Nube & Mercado P2P</title>
   <style>
     :root {
       --bg: #0b1017;
@@ -277,7 +277,7 @@
     <header>
       <div>
         <h1>
-          🇨🇱 Fantasy Primera División 2026
+          🇨🇱 Fantasy Liga de Primera 2027
           <span id="cloudBadge" class="badge offline">Conectando...</span>
         </h1>
         <p class="help">16 equipos · 30 fechas · Plantilla inicial al azar · Mercado directo entre mánagers (P2P)</p>
@@ -318,7 +318,7 @@
     const SUPABASE_URL = 'https://ztejvpkzmsnmctqbfqbd.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_MYkaJFq_qmb8xmmQmtq4Rw_JYJelGF1';
     const LIGA_ID = 'liga-principal';
-    const LOCAL_BACKUP_KEY = 'fantasy_chile_2026_estado_v1';
+    const LOCAL_BACKUP_KEY = 'fantasy_chile_2027_estado_v1';
 
     const supabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY);
 
@@ -327,44 +327,54 @@
       : null;
 
     // =========================================================================
-    // 2. DATOS BASE: 16 EQUIPOS PRIMERA DIVISIÓN CHILE + JUGADORES + MÁNAGERS
+    // 2. DATOS BASE: 16 EQUIPOS LIGA DE PRIMERA 2027 + JUGADORES + MÁNAGERS
     // =========================================================================
     const EQUIPOS_CHILE = [
       'Colo-Colo', 'Universidad de Chile', 'Universidad Católica', 'Coquimbo Unido',
-      'Palestino', 'Everton', 'Huachipato', 'Deportes Iquique',
-      'Ñublense', 'O’Higgins', 'Audax Italiano', 'Unión Española',
-      'Cobresal', 'Deportes La Serena', 'Deportes Limache', 'Universidad de Concepción'
+      'Palestino', 'Everton', 'Huachipato', 'Cobreloa',
+      'Ñublense', 'O’Higgins', 'Audax Italiano', 'San Luis',
+      'Cobresal', 'Deportes La Serena', 'Deportes Limache', 'Deportes Concepción'
     ];
 
     const JUGADORES_BASE = [
-      { id: 'j1', nombre: 'Brayan Cortés', equipo: 'Colo-Colo', pos: 'ARQ', precio: 5500000 },
-      { id: 'j2', nombre: 'Arturo Vidal', equipo: 'Colo-Colo', pos: 'MED', precio: 9500000 },
-      { id: 'j3', nombre: 'Javier Correa', equipo: 'Colo-Colo', pos: 'DEL', precio: 8800000 },
-      { id: 'j4', nombre: 'Lucas Cepeda', equipo: 'Colo-Colo', pos: 'DEL', precio: 7600000 },
-      { id: 'j5', nombre: 'Gabriel Castellón', equipo: 'Universidad de Chile', pos: 'ARQ', precio: 5800000 },
-      { id: 'j6', nombre: 'Charles Aránguiz', equipo: 'Universidad de Chile', pos: 'MED', precio: 9200000 },
-      { id: 'j7', nombre: 'Marcelo Díaz', equipo: 'Universidad de Chile', pos: 'MED', precio: 6400000 },
-      { id: 'j8', nombre: 'Leandro Fernández', equipo: 'Universidad de Chile', pos: 'DEL', precio: 8400000 },
-      { id: 'j9', nombre: 'Fernando Zampedri', equipo: 'Universidad Católica', pos: 'DEL', precio: 9800000 },
-      { id: 'j10', nombre: 'Eugenio Mena', equipo: 'Universidad Católica', pos: 'DEF', precio: 5900000 },
-      { id: 'j11', nombre: 'Clemente Montes', equipo: 'Universidad Católica', pos: 'DEL', precio: 6700000 },
-      { id: 'j12', nombre: 'Diego Sánchez', equipo: 'Coquimbo Unido', pos: 'ARQ', precio: 4800000 },
-      { id: 'j13', nombre: 'Dylan Escobar', equipo: 'Coquimbo Unido', pos: 'DEF', precio: 5100000 },
-      { id: 'j14', nombre: 'Misael Dávila', equipo: 'Palestino', pos: 'MED', precio: 6200000 },
-      { id: 'j15', nombre: 'Bryan Carrasco', equipo: 'Palestino', pos: 'DEL', precio: 6500000 },
-      { id: 'j16', nombre: 'Matías Campos López', equipo: 'Everton', pos: 'DEL', precio: 5700000 },
-      { id: 'j17', nombre: 'Cris Martínez', equipo: 'Huachipato', pos: 'DEL', precio: 6300000 },
-      { id: 'j18', nombre: 'Edson Puch', equipo: 'Deportes Iquique', pos: 'DEL', precio: 6800000 },
-      { id: 'j19', nombre: 'Steffan Pino', equipo: 'Deportes Iquique', pos: 'DEL', precio: 6100000 },
-      { id: 'j20', nombre: 'Lorenzo Reyes', equipo: 'Ñublense', pos: 'MED', precio: 5600000 },
-      { id: 'j21', nombre: 'Patricio Rubio', equipo: 'Ñublense', pos: 'DEL', precio: 5400000 },
-      { id: 'j22', nombre: 'Bryan Rabello', equipo: 'O’Higgins', pos: 'MED', precio: 5500000 },
-      { id: 'j23', nombre: 'Ignacio Jeraldino', equipo: 'Audax Italiano', pos: 'DEL', precio: 5800000 },
-      { id: 'j24', nombre: 'Ariel Uribe', equipo: 'Unión Española', pos: 'MED', precio: 6600000 },
-      { id: 'j25', nombre: 'Leandro Requena', equipo: 'Cobresal', pos: 'ARQ', precio: 4600000 },
-      { id: 'j26', nombre: 'Sebastián Gallegos', equipo: 'Deportes La Serena', pos: 'MED', precio: 4700000 },
-      { id: 'j27', nombre: 'Daniel Castro', equipo: 'Deportes Limache', pos: 'DEL', precio: 4500000 },
-      { id: 'j28', nombre: 'Sebastián Molina', equipo: 'Universidad de Concepción', pos: 'DEL', precio: 4400000 }
+      { id: 'j1', nombre: 'Brayan Cortés', equipo: 'Colo-Colo', pos: 'ARQ', precio: 5600000 },
+      { id: 'j2', nombre: 'Arturo Vidal', equipo: 'Colo-Colo', pos: 'MED', precio: 9200000 },
+      { id: 'j3', nombre: 'Javier Correa', equipo: 'Colo-Colo', pos: 'DEL', precio: 8900000 },
+      { id: 'j4', nombre: 'Lucas Cepeda', equipo: 'Colo-Colo', pos: 'DEL', precio: 8100000 },
+      { id: 'j5', nombre: 'Arnaldo Castillo', equipo: 'Colo-Colo', pos: 'DEL', precio: 7200000 },
+
+      { id: 'j6', nombre: 'Gabriel Castellón', equipo: 'Universidad de Chile', pos: 'ARQ', precio: 5900000 },
+      { id: 'j7', nombre: 'Charles Aránguiz', equipo: 'Universidad de Chile', pos: 'MED', precio: 9000000 },
+      { id: 'j8', nombre: 'Leandro Fernández', equipo: 'Universidad de Chile', pos: 'DEL', precio: 8500000 },
+      { id: 'j9', nombre: 'Felipe Mora', equipo: 'Universidad de Chile', pos: 'DEL', precio: 8400000 },
+
+      { id: 'j10', nombre: 'Fernando Zampedri', equipo: 'Universidad Católica', pos: 'DEL', precio: 9500000 },
+      { id: 'j11', nombre: 'Clemente Montes', equipo: 'Universidad Católica', pos: 'DEL', precio: 7000000 },
+      { id: 'j12', nombre: 'Tomás Asta-Buruaga', equipo: 'Universidad Católica', pos: 'DEF', precio: 5400000 },
+
+      { id: 'j13', nombre: 'Diego Sánchez', equipo: 'Coquimbo Unido', pos: 'ARQ', precio: 5000000 },
+      { id: 'j14', nombre: 'Dylan Escobar', equipo: 'Coquimbo Unido', pos: 'DEF', precio: 5500000 },
+
+      { id: 'j15', nombre: 'Misael Dávila', equipo: 'Palestino', pos: 'MED', precio: 6200000 },
+      { id: 'j16', nombre: 'Junior Marabel', equipo: 'Palestino', pos: 'DEL', precio: 6300000 },
+
+      { id: 'j17', nombre: 'Matías Campos López', equipo: 'Everton', pos: 'DEL', precio: 5800000 },
+      { id: 'j18', nombre: 'Cris Martínez', equipo: 'Huachipato', pos: 'DEL', precio: 6400000 },
+      { id: 'j19', nombre: 'Erik De Los Santos', equipo: 'Huachipato', pos: 'MED', precio: 5900000 },
+
+      { id: 'j20', nombre: 'Gustavo Gotti', equipo: 'Cobreloa', pos: 'DEL', precio: 6200000 },
+      { id: 'j21', nombre: 'Nicolás Palma', equipo: 'Cobreloa', pos: 'MED', precio: 5500000 },
+
+      { id: 'j22', nombre: 'Lorenzo Reyes', equipo: 'Ñublense', pos: 'MED', precio: 5700000 },
+      { id: 'j23', nombre: 'Patricio Rubio', equipo: 'Ñublense', pos: 'DEL', precio: 5500000 },
+      { id: 'j24', nombre: 'Bryan Rabello', equipo: 'O’Higgins', pos: 'MED', precio: 5600000 },
+      { id: 'j25', nombre: 'Ignacio Jeraldino', equipo: 'Audax Italiano', pos: 'DEL', precio: 6000000 },
+
+      { id: 'j26', nombre: 'Humberto Suazo', equipo: 'San Luis', pos: 'DEL', precio: 5700000 },
+      { id: 'j27', nombre: 'Leandro Requena', equipo: 'Cobresal', pos: 'ARQ', precio: 4800000 },
+      { id: 'j28', nombre: 'Sebastián Gallegos', equipo: 'Deportes La Serena', pos: 'MED', precio: 4900000 },
+      { id: 'j29', nombre: 'Daniel Castro', equipo: 'Deportes Limache', pos: 'DEL', precio: 5100000 },
+      { id: 'j30', nombre: 'Carlos Morales', equipo: 'Deportes Concepción', pos: 'DEF', precio: 5200000 }
     ];
 
     const MANAGERS_BASE = [
